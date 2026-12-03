@@ -1,597 +1,583 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Next Level Laptops | Premium Laptop Store</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0b0b0b;
-    color: white;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-:root {
-    --red: #ed2027;
-    --card: #191919;
-    --border: #303030;
-    --muted: #aaa;
-}
+<title>Next Level Laptops | Malegaon</title>
 
-/* HEADER */
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-header {
-    background: #111;
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    border-bottom: 1px solid #292929;
-}
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 1px;
+:root{
+    --red:#ed2027;
+    --card:#191919;
+    --border:#303030;
+    --muted:#aaa;
 }
 
-.logo span {
-    color: var(--red);
-}
+html{scroll-behavior:smooth}
 
-nav {
-    display: flex;
-    gap: 25px;
+body{
+    font-family:Arial,sans-serif;
+    background:#0b0b0b;
+    color:white;
 }
 
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
+header{
+    background:#111;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    border-bottom:1px solid #292929;
 }
 
-nav a:hover {
-    color: var(--red);
+.logo{
+    font-size:23px;
+    font-weight:bold;
+    letter-spacing:1px;
 }
-
-/* HERO */
 
-.hero {
-    padding: 90px 7%;
-    text-align: center;
-    background:
-    radial-gradient(circle at center, #292020 0%, #111 55%, #080808 100%);
-}
+.logo span{color:var(--red)}
 
-.hero-tag {
-    display: inline-block;
-    color: #ff6469;
-    border: 1px solid #662327;
-    background: #291416;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    margin-bottom: 22px;
-}
+nav{display:flex;gap:22px}
 
-.hero h1 {
-    font-size: clamp(32px, 6vw, 55px);
-    line-height: 1.2;
-    margin-bottom: 20px;
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:14px;
 }
 
-.hero h1 span {
-    color: var(--red);
-}
+nav a:hover{color:var(--red)}
 
-.hero p {
-    color: #bbb;
-    line-height: 1.8;
-    font-size: 16px;
+.hero{
+    padding:85px 7%;
+    text-align:center;
+    background:radial-gradient(circle,#292020,#111 60%,#080808);
 }
 
-.btn {
-    display: inline-block;
-    background: var(--red);
-    color: white;
-    padding: 15px 27px;
-    border-radius: 6px;
-    text-decoration: none;
-    margin-top: 28px;
-    font-weight: bold;
-    transition: .2s;
+.hero-tag{
+    display:inline-block;
+    color:#ff6469;
+    border:1px solid #662327;
+    background:#291416;
+    padding:9px 17px;
+    border-radius:30px;
+    font-size:12px;
+    margin-bottom:22px;
 }
 
-.btn:hover {
-    background: #c8171e;
-    transform: translateY(-2px);
+.hero h1{
+    font-size:clamp(32px,6vw,55px);
+    line-height:1.2;
+    margin-bottom:20px;
 }
-
-/* BENEFITS */
 
-.benefits {
-    padding: 25px 7%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    border-bottom: 1px solid #292929;
-}
+.hero h1 span{color:var(--red)}
 
-.benefit {
-    text-align: center;
-    padding: 15px;
-    color: #ddd;
-    font-size: 14px;
+.hero p{
+    color:#bbb;
+    line-height:1.8;
 }
 
-.benefit strong {
-    display: block;
-    margin-bottom: 7px;
-    color: white;
+.btn{
+    display:inline-block;
+    background:var(--red);
+    color:white;
+    padding:15px 27px;
+    border-radius:6px;
+    text-decoration:none;
+    margin-top:28px;
+    font-weight:bold;
 }
 
-/* PRODUCTS */
-
-.section {
-    padding: 55px 7%;
+.benefits{
+    padding:25px 7%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    border-bottom:1px solid #292929;
 }
 
-.section-heading {
-    margin-bottom: 25px;
+.benefit{
+    text-align:center;
+    padding:15px;
+    color:#ddd;
+    font-size:14px;
 }
 
-.section-heading h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
+.benefit strong{
+    display:block;
+    margin-bottom:7px;
+    color:white;
 }
 
-.section-heading h2 span {
-    color: var(--red);
-}
+.section{padding:55px 7%}
 
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
+.section-heading{margin-bottom:25px}
 
-.search {
-    width: 100%;
-    padding: 16px;
-    border: 1px solid #393939;
-    background: #181818;
-    color: white;
-    border-radius: 7px;
-    margin-bottom: 25px;
-    font-size: 15px;
-    outline: none;
+.section-heading h2{
+    font-size:30px;
+    margin-bottom:10px;
 }
 
-.search:focus {
-    border-color: var(--red);
-}
+.section-heading h2 span{color:var(--red)}
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
+.section-heading p{
+    color:var(--muted);
+    font-size:14px;
 }
 
-.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: .25s;
+.search{
+    width:100%;
+    padding:16px;
+    border:1px solid #393939;
+    background:#181818;
+    color:white;
+    border-radius:7px;
+    margin-bottom:25px;
+    font-size:15px;
+    outline:none;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #733033;
-}
+.search:focus{border-color:var(--red)}
 
-.card-image {
-    position: relative;
-    background: #242424;
-    height: 205px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
 }
 
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.25s;
 }
 
-.photo-count {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    background: #111d;
-    padding: 7px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#733033;
 }
 
-.card-content {
-    padding: 18px;
+.card-image{
+    position:relative;
+    background:#242424;
+    height:205px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.badge {
-    color: #4ade80;
-    font-size: 12px;
-    margin-bottom: 12px;
+.card-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
-.card h3 {
-    font-size: 18px;
-    margin-bottom: 12px;
+.photo-count{
+    position:absolute;
+    right:10px;
+    bottom:10px;
+    background:#111d;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:12px;
 }
 
-.specs {
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 12px;
-}
+.card-content{padding:18px}
 
-.price {
-    color: var(--red);
-    font-size: 23px;
-    font-weight: bold;
-    margin: 15px 0;
+.badge{
+    color:#4ade80;
+    font-size:12px;
+    margin-bottom:12px;
 }
 
-.details-btn {
-    width: 100%;
-    display: block;
-    text-align: center;
-    padding: 13px;
-    background: #292929;
-    color: white;
-    border: 1px solid #444;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
+.card h3{
+    font-size:18px;
+    margin-bottom:12px;
 }
 
-.details-btn:hover {
-    background: var(--red);
-    border-color: var(--red);
+.specs{
+    color:#aaa;
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:12px;
 }
 
-/* DETAILS MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.94);
-    z-index: 1000;
-    overflow-y: auto;
-    padding: 20px;
+.price{
+    color:var(--red);
+    font-size:23px;
+    font-weight:bold;
+    margin:15px 0;
 }
 
-.modal.active {
-    display: block;
+.details-btn{
+    width:100%;
+    display:block;
+    text-align:center;
+    padding:13px;
+    background:#292929;
+    color:white;
+    border:1px solid #444;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.modal-content {
-    max-width: 950px;
-    margin: 25px auto;
-    background: #191919;
-    border: 1px solid #383838;
-    border-radius: 12px;
-    overflow: hidden;
+.details-btn:hover{
+    background:var(--red);
+    border-color:var(--red);
 }
 
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 22px;
-    border-bottom: 1px solid #333;
+.status{
+    color:#aaa;
+    text-align:center;
+    padding:35px 10px;
+    grid-column:1/-1;
 }
 
-.modal-header h2 {
-    font-size: 19px;
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.94);
+    z-index:1000;
+    overflow-y:auto;
+    padding:20px;
 }
 
-.close-btn {
-    background: #333;
-    color: white;
-    font-size: 23px;
-    padding: 5px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
+.modal.active{display:block}
 
-.gallery {
-    position: relative;
-    background: #080808;
-    height: 420px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    touch-action: pan-y;
+.modal-content{
+    max-width:950px;
+    margin:25px auto;
+    background:#191919;
+    border:1px solid #383838;
+    border-radius:12px;
+    overflow:hidden;
 }
 
-.gallery img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 22px;
+    border-bottom:1px solid #333;
 }
 
-.gallery-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: #222d;
-    color: white;
-    border: 1px solid #555;
-    font-size: 25px;
-    width: 45px;
-    height: 50px;
-    border-radius: 6px;
-    cursor: pointer;
-    z-index: 2;
+.close-btn{
+    background:#333;
+    color:white;
+    font-size:23px;
+    padding:5px 12px;
+    border-radius:5px;
+    cursor:pointer;
 }
 
-.gallery-arrow.left {
-    left: 12px;
+.gallery{
+    position:relative;
+    background:#080808;
+    height:420px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    touch-action:pan-y;
 }
 
-.gallery-arrow.right {
-    right: 12px;
+.gallery img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
-.gallery-count {
-    position: absolute;
-    bottom: 12px;
-    right: 15px;
-    background: #111d;
-    padding: 8px 13px;
-    border-radius: 20px;
-    font-size: 13px;
+.gallery-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#222d;
+    color:white;
+    border:1px solid #555;
+    font-size:25px;
+    width:45px;
+    height:50px;
+    border-radius:6px;
+    cursor:pointer;
 }
 
-.thumbnails {
-    display: flex;
-    gap: 10px;
-    padding: 15px;
-    overflow-x: auto;
-    background: #111;
-}
+.gallery-arrow.left{left:12px}
+.gallery-arrow.right{right:12px}
 
-.thumbnail {
-    width: 75px;
-    height: 65px;
-    object-fit: contain;
-    background: #292929;
-    border: 2px solid transparent;
-    border-radius: 5px;
-    flex-shrink: 0;
-    cursor: pointer;
+.gallery-count{
+    position:absolute;
+    bottom:12px;
+    right:15px;
+    background:#111d;
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:13px;
 }
 
-.thumbnail.selected {
-    border-color: var(--red);
+.thumbnails{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    overflow-x:auto;
+    background:#111;
 }
 
-.modal-info {
-    padding: 25px;
+.thumbnail{
+    width:75px;
+    height:65px;
+    object-fit:contain;
+    background:#292929;
+    border:2px solid transparent;
+    border-radius:5px;
+    flex-shrink:0;
+    cursor:pointer;
 }
 
-.modal-info h2 {
-    font-size: 25px;
-    margin-bottom: 12px;
-}
+.thumbnail.selected{border-color:var(--red)}
 
-.modal-price {
-    font-size: 29px;
-    font-weight: bold;
-    color: var(--red);
-    margin: 15px 0 22px;
-}
+.modal-info{padding:25px}
 
-.info-title {
-    font-size: 17px;
-    margin: 20px 0 12px;
-    color: white;
+.modal-info h2{
+    font-size:25px;
+    margin-bottom:12px;
 }
 
-.full-description {
-    color: #bbb;
-    line-height: 1.9;
-    font-size: 14px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.modal-price{
+    font-size:29px;
+    font-weight:bold;
+    color:var(--red);
+    margin:15px 0 22px;
 }
 
-.whatsapp-btn {
-    display: block;
-    text-align: center;
-    background: #25D366;
-    color: #071b0d;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 16px;
-    border-radius: 6px;
-    margin-top: 25px;
+.info-title{
+    font-size:17px;
+    margin:20px 0 12px;
 }
-
-/* CONTACT */
 
-.contact-box {
-    background: #191919;
-    padding: 30px;
-    border-radius: 10px;
-    border: 1px solid #333;
-    line-height: 2.1;
+.full-description{
+    color:#bbb;
+    line-height:1.9;
+    font-size:14px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
-.contact-box p {
-    color: #bbb;
+.whatsapp-btn{
+    display:block;
+    text-align:center;
+    background:#25D366;
+    color:#071b0d;
+    text-decoration:none;
+    font-weight:bold;
+    padding:16px;
+    border-radius:6px;
+    margin-top:25px;
 }
 
-footer {
-    background: #151515;
-    padding: 35px 7%;
-    text-align: center;
-    color: #aaa;
-    line-height: 2;
-    border-top: 1px solid #333;
+.contact-box{
+    background:#191919;
+    padding:30px;
+    border-radius:10px;
+    border:1px solid #333;
+    line-height:2.1;
 }
 
-footer strong {
-    color: white;
-}
+.contact-box p{color:#bbb}
 
-.status {
-    color: #aaa;
-    text-align: center;
-    padding: 35px 10px;
-    grid-column: 1 / -1;
+footer{
+    background:#151515;
+    padding:35px 7%;
+    text-align:center;
+    color:#aaa;
+    line-height:2;
+    border-top:1px solid #333;
 }
-
-/* MOBILE */
 
-@media(max-width:600px) {
+footer strong{color:white}
 
-    header {
-        justify-content: center;
-        text-align: center;
+@media(max-width:600px){
+    header{
+        justify-content:center;
+        text-align:center;
     }
 
-    nav {
-        justify-content: center;
-        gap: 18px;
+    nav{
+        justify-content:center;
+        gap:18px;
     }
 
-    .hero {
-        padding: 65px 6%;
+    .hero{padding:65px 6%}
+
+    .benefits{
+        grid-template-columns:1fr;
+        gap:5px;
     }
 
-    .benefits {
-        grid-template-columns: 1fr;
-        gap: 5px;
+    .section{padding:40px 5%}
+
+    .products{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
     }
 
-    .section {
-        padding: 40px 5%;
-    }
-
-    .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .card-image {
-        height: 145px;
-    }
-
-    .card-content {
-        padding: 12px;
-    }
-
-    .card h3 {
-        font-size: 15px;
-    }
-
-    .price {
-        font-size: 19px;
-    }
-
-    .gallery {
-        height: 290px;
-    }
-
-    .modal {
-        padding: 8px;
-    }
-
-    .modal-content {
-        margin: 10px auto;
-    }
-
-    .modal-info {
-        padding: 18px;
-    }
-
-    .modal-info h2 {
-        font-size: 21px;
-    }
-
+    .card-image{height:145px}
+    .card-content{padding:12px}
+    .card h3{font-size:15px}
+    .price{font-size:19px}
+    .gallery{height:290px}
+    .modal{padding:8px}
+    .modal-content{margin:10px auto}
+    .modal-info{padding:18px}
 }
 
-@media(max-width:350px) {
-    .products {
-        grid-template-columns: 1fr;
-    }
+@media(max-width:350px){
+    .products{grid-template-columns:1fr}
 }
+</style>
+</head>
 
-</style></head><body><header><div class="logo">
-NEXT LEVEL <span>LAPTOPS</span>
-</div><nav>
-<a href="#home">Home</a>
-<a href="#products">Laptops</a>
-<a href="#contact">Contact</a>
-</nav></header><!-- HERO --><section class="hero" id="home"><div class="hero-tag">
-PREMIUM REFURBISHED & PRE-OWNED LAPTOPS
-</div><h1>Upgrade Your <span>Digital Life</span></h1><p>
-Powerful Laptops. Affordable Prices.<br>
-Quality You Can Trust.
-</p><a class="btn" href="#products">
-EXPLORE LAPTOPS →
-</a></section><!-- BENEFITS --><section class="benefits"><div class="benefit">
-<strong>💻 Quality Laptops</strong>
-Affordable refurbished laptops
-</div><div class="benefit">
-<strong>⚡ Multiple Options</strong>
-Find your perfect laptop
-</div><div class="benefit">
-<strong>📞 Direct Enquiry</strong>
-Contact us easily
-</div></section><!-- PRODUCTS --><section class="section" id="products"><div class="section-heading"><h2>Explore Our <span>Laptops</span></h2><p>Find the right laptop for your needs.</p></div><input
-class="search"
-id="search"
-placeholder="🔍 Search laptop, processor, RAM, brand..."
+<body>
 
-«»
+<header>
+    <div class="logo">NEXT LEVEL <span>LAPTOPS</span></div>
 
-<div class="products" id="productList"><p class="status">Loading laptops...</p></div></section><!-- CONTACT --><section class="section" id="contact"><div class="section-heading"><h2>Contact <span>Us</span></h2><p>Get in touch with Next Level Laptops.</p></div><div class="contact-box"><p>📍 Bale Seth Compound, Aayesha Nagar, Qabrastan ke pass, Malegaon 423203</p><p>📞 Osaid: 9420968582</p><p>📞 Aameen: 7219742898</p><a class="btn" href="https://wa.me/9834658605">
-CHAT ON WHATSAPP
-</a></div></section><!-- LAPTOP DETAILS MODAL --><div class="modal" id="detailsModal"><div class="modal-content"><div class="modal-header"><h2>Laptop Details</h2><button class="close-btn" id="closeModal" aria-label="Close">×</button>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Laptops</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-</div><div class="gallery" id="gallery"><img id="mainPhoto" src="" alt="Laptop photo"><button class="gallery-arrow left" id="prevPhoto" aria-label="Previous photo">‹</button>
+<section class="hero" id="home">
+    <div class="hero-tag">PREMIUM REFURBISHED & PRE-OWNED LAPTOPS</div>
 
-<button class="gallery-arrow right" id="nextPhoto" aria-label="Next photo">›</button>
+    <h1>Upgrade Your <span>Digital Life</span></h1>
 
-<div class="gallery-count" id="galleryCount">1 / 1</div></div><div class="thumbnails" id="thumbnails"></div><div class="modal-info"><h2 id="detailName"></h2><div class="modal-price" id="detailPrice"></div><h3 class="info-title">Laptop Description</h3><div class="full-description" id="detailDescription"></div><a class="whatsapp-btn" id="detailWhatsapp" target="_blank" rel="noopener">
-CHAT ON WHATSAPP
-</a></div></div></div><footer><strong>NEXT LEVEL LAPTOPS</strong><br>
+    <p>
+        Powerful Laptops. Affordable Prices.<br>
+        Quality You Can Trust.
+    </p>
 
-Your Trusted Laptop Store<br>
+    <a class="btn" href="#products">EXPLORE LAPTOPS →</a>
+</section>
 
-Malegaon, Maharashtra<br>
+<section class="benefits">
+    <div class="benefit">
+        <strong>💻 Quality Laptops</strong>
+        Affordable refurbished laptops
+    </div>
 
-© 2026 Next Level Laptops. All Rights Reserved.
+    <div class="benefit">
+        <strong>⚡ Multiple Options</strong>
+        Find your perfect laptop
+    </div>
 
-</footer><script>
+    <div class="benefit">
+        <strong>📞 Direct Enquiry</strong>
+        Contact us easily
+    </div>
+</section>
+
+<section class="section" id="products">
+
+    <div class="section-heading">
+        <h2>Explore Our <span>Laptops</span></h2>
+        <p>Find the right laptop for your needs.</p>
+    </div>
+
+    <input
+        class="search"
+        id="search"
+        placeholder="🔍 Search laptop, processor, RAM, brand..."
+    >
+
+    <div class="products" id="productList">
+        <p class="status">Loading laptops...</p>
+    </div>
+
+</section>
+
+<section class="section" id="contact">
+
+    <div class="section-heading">
+        <h2>Contact <span>Us</span></h2>
+        <p>Get in touch with Next Level Laptops.</p>
+    </div>
+
+    <div class="contact-box">
+        <p>📍 Bale Seth Compound, Aayesha Nagar, Qabrastan ke pass, Malegaon 423203</p>
+        <p>📞 Osaid: 9420968582</p>
+        <p>📞 Aameen: 7219742898</p>
+
+        <a class="btn" href="https://wa.me/9834658605">
+            CHAT ON WHATSAPP
+        </a>
+    </div>
+
+</section>
+
+<div class="modal" id="detailsModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Laptop Details</h2>
+            <button class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+
+            <img id="mainPhoto" src="" alt="Laptop photo">
+
+            <button class="gallery-arrow left" id="prevPhoto">‹</button>
+            <button class="gallery-arrow right" id="nextPhoto">›</button>
+
+            <div class="gallery-count" id="galleryCount">1 / 1</div>
+
+        </div>
+
+        <div class="thumbnails" id="thumbnails"></div>
+
+        <div class="modal-info">
+
+            <h2 id="detailName"></h2>
+
+            <div class="modal-price" id="detailPrice"></div>
+
+            <h3 class="info-title">Laptop Description</h3>
+
+            <div class="full-description" id="detailDescription"></div>
+
+            <a class="whatsapp-btn" id="detailWhatsapp"
+               target="_blank" rel="noopener">
+                CHAT ON WHATSAPP
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <strong>NEXT LEVEL LAPTOPS</strong><br>
+    Your Trusted Laptop Store<br>
+    Malegaon, Maharashtra<br>
+    © 2026 Next Level Laptops. All Rights Reserved.
+</footer>
+
+<script>
 
 // SUPABASE CONNECTION
 
@@ -601,145 +587,115 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_X5VsQOKakYe6jYUNSMqIYQ_gZ1kpbck";
 
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
 const WHATSAPP_NUMBER = "9834658605";
 
+let db;
 let laptops = [];
-
 let activeImages = [];
-
 let activePhotoIndex = 0;
-
-let activeLaptop = null;
 
 
 // SAFE HTML
 
-function escapeHTML(value) {
+function escapeHTML(value){
 
-    return String(value ?? "").replace(/[&<>"']/g, char => {
-
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-
-    });
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
 
 }
 
 
 // SAFE IMAGE URL
 
-function safeImageURL(value) {
+function safeImageURL(value){
 
-    try {
-
+    try{
         const url = new URL(value);
 
-        if (
-            url.protocol === "https:" ||
-            url.protocol === "http:"
-        ) {
+        if(url.protocol === "https:" || url.protocol === "http:"){
             return url.href;
         }
-
-    } catch(error) {}
+    }catch(error){}
 
     return "";
 
 }
 
 
-// GET LAPTOP IMAGES
+// GET MULTIPLE IMAGES
 
-function getLaptopImages(laptop) {
+function getLaptopImages(laptop){
 
     let images = Array.isArray(laptop.image_urls)
         ? laptop.image_urls
         : [];
 
-    images = images
-        .map(safeImageURL)
-        .filter(Boolean);
+    images = images.map(safeImageURL).filter(Boolean);
 
     const mainImage = safeImageURL(
         laptop.image || laptop.image_url || ""
     );
 
-    if (mainImage) {
-
+    if(mainImage){
         images = [
             mainImage,
             ...images.filter(img => img !== mainImage)
         ];
-
     }
 
     return [...new Set(images)];
-
 }
 
 
 // LOAD PRODUCTS
 
-async function loadProducts() {
+async function loadProducts(){
 
     const list = document.getElementById("productList");
 
     list.innerHTML =
     '<p class="status">Loading laptops...</p>';
 
-    try {
+    try{
 
-        const { data, error } = await db
+        const {data,error} = await db
             .from("products")
             .select("*")
-            .order("created_at", { ascending: false });
+            .order("created_at",{ascending:false});
 
-        if (error) throw error;
+        if(error) throw error;
 
         laptops = data || [];
 
         filterProducts();
 
-    } catch(error) {
+    }catch(error){
 
-        console.error(error);
+        console.error("Supabase Error:",error);
 
         list.innerHTML =
-        '<p class="status">Unable to load laptops. Please try again later.</p>';
+        '<p class="status">Unable to load laptops. Please refresh the page.</p>';
 
     }
-
 }
 
 
-// SEARCH PRODUCTS
+// FILTER PRODUCTS
 
-document.getElementById("search")
-.addEventListener("input", filterProducts);
-
-
-function filterProducts() {
+function filterProducts(){
 
     const search = document
         .getElementById("search")
-        .value
-        .toLowerCase()
-        .trim();
+        .value.toLowerCase().trim();
 
     const filtered = laptops.filter(l => {
 
         const details = [
-
             l.laptop_name,
             l.name,
             l.Brand,
@@ -748,7 +704,6 @@ function filterProducts() {
             l.Storage,
             l.Graphics,
             l.description
-
         ].join(" ").toLowerCase();
 
         return details.includes(search);
@@ -756,33 +711,32 @@ function filterProducts() {
     });
 
     displayProducts(filtered);
-
 }
 
 
 // DISPLAY PRODUCTS
 
-function displayProducts(items) {
+function displayProducts(items){
 
     const list = document.getElementById("productList");
 
-    if (items.length === 0) {
+    if(items.length === 0){
 
         list.innerHTML =
         '<p class="status">No laptops available right now.</p>';
 
         return;
-
     }
 
-    list.innerHTML = items.map((l, index) => {
+    list.innerHTML = items.map((l,index) => {
 
         const laptopName =
             l.laptop_name || l.name || "Laptop";
 
         const images = getLaptopImages(l);
 
-        const image = images[0] || "";
+        const image = images[0] ||
+        "https://placehold.co/500x350/222222/ffffff?text=Laptop";
 
         const price = Number(l.price);
 
@@ -792,13 +746,11 @@ function displayProducts(items) {
             : "Contact for Price";
 
         const specs = [
-
             l.Brand ? "Brand: " + l.Brand : "",
             l.Processor ? "Processor: " + l.Processor : "",
             l.Ram ? "RAM: " + l.Ram : "",
             l.Storage ? "Storage: " + l.Storage : "",
             l.Graphics ? "Graphics: " + l.Graphics : ""
-
         ].filter(Boolean).map(escapeHTML).join("<br>");
 
         return `
@@ -807,16 +759,12 @@ function displayProducts(items) {
 
             <div class="card-image" data-open="${index}">
 
-                <img
-                    src="${escapeHTML(image || 'https://placehold.co/500x350/222222/ffffff?text=Laptop')}"
-                    alt="${escapeHTML(laptopName)}"
-                >
+                <img src="${escapeHTML(image)}"
+                     alt="${escapeHTML(laptopName)}">
 
-                ${images.length > 1 ? `
-                <div class="photo-count">
-                    📸 ${images.length} Photos
-                </div>
-                ` : ""}
+                ${images.length > 1
+                    ? `<div class="photo-count">📸 ${images.length} Photos</div>`
+                    : ""}
 
             </div>
 
@@ -830,14 +778,9 @@ function displayProducts(items) {
                     ${specs || "View details for more information"}
                 </div>
 
-                <div class="price">
-                    ${formattedPrice}
-                </div>
+                <div class="price">${formattedPrice}</div>
 
-                <button
-                    class="details-btn"
-                    data-open="${index}"
-                >
+                <button class="details-btn" data-open="${index}">
                     VIEW DETAILS →
                 </button>
 
@@ -852,32 +795,26 @@ function displayProducts(items) {
 }
 
 
-// OPEN LAPTOP DETAILS
+// OPEN DETAILS
 
-function openDetails(laptop) {
-
-    activeLaptop = laptop;
+function openDetails(laptop){
 
     activeImages = getLaptopImages(laptop);
 
     activePhotoIndex = 0;
 
-    const name =
-        laptop.laptop_name || laptop.name || "Laptop";
+    const name = laptop.laptop_name || laptop.name || "Laptop";
 
     const price = Number(laptop.price);
 
-    document.getElementById("detailName")
-        .textContent = name;
+    document.getElementById("detailName").textContent = name;
 
-    document.getElementById("detailPrice")
-        .textContent =
+    document.getElementById("detailPrice").textContent =
         Number.isFinite(price) && price > 0
         ? "₹" + price.toLocaleString("en-IN")
         : "Contact for Price";
 
-    document.getElementById("detailDescription")
-        .textContent =
+    document.getElementById("detailDescription").textContent =
         laptop.description || "Contact us for more details.";
 
     const message =
@@ -888,30 +825,25 @@ function openDetails(laptop) {
         "https://wa.me/" + WHATSAPP_NUMBER +
         "?text=" + encodeURIComponent(message);
 
-    document.getElementById("detailsModal")
-        .classList.add("active");
+    document.getElementById("detailsModal").classList.add("active");
 
     document.body.style.overflow = "hidden";
 
     updateGallery();
-
 }
 
 
 // UPDATE GALLERY
 
-function updateGallery() {
+function updateGallery(){
 
-    const mainPhoto =
-        document.getElementById("mainPhoto");
+    const mainPhoto = document.getElementById("mainPhoto");
 
-    const count =
-        document.getElementById("galleryCount");
+    const count = document.getElementById("galleryCount");
 
-    const thumbnails =
-        document.getElementById("thumbnails");
+    const thumbnails = document.getElementById("thumbnails");
 
-    if (activeImages.length === 0) {
+    if(activeImages.length === 0){
 
         mainPhoto.src =
         "https://placehold.co/500x350/222222/ffffff?text=No+Photo";
@@ -921,11 +853,9 @@ function updateGallery() {
         thumbnails.innerHTML = "";
 
         document.getElementById("prevPhoto").style.display = "none";
-
         document.getElementById("nextPhoto").style.display = "none";
 
         return;
-
     }
 
     mainPhoto.src = activeImages[activePhotoIndex];
@@ -941,10 +871,10 @@ function updateGallery() {
     document.getElementById("nextPhoto").style.display =
         multiple ? "block" : "none";
 
-    thumbnails.innerHTML = activeImages.map((url, index) => `
+    thumbnails.innerHTML = activeImages.map((url,index) => `
 
         <img
-            class="thumbnail ${index === activePhotoIndex ? 'selected' : ''}"
+            class="thumbnail ${index === activePhotoIndex ? "selected" : ""}"
             src="${escapeHTML(url)}"
             data-photo="${index}"
             alt="Laptop photo ${index + 1}"
@@ -957,62 +887,55 @@ function updateGallery() {
 
 // NEXT PHOTO
 
-function nextPhoto() {
+function nextPhoto(){
 
-    if (activeImages.length <= 1) return;
+    if(activeImages.length <= 1) return;
 
     activePhotoIndex =
         (activePhotoIndex + 1) % activeImages.length;
 
     updateGallery();
-
 }
 
 
 // PREVIOUS PHOTO
 
-function prevPhoto() {
+function prevPhoto(){
 
-    if (activeImages.length <= 1) return;
+    if(activeImages.length <= 1) return;
 
     activePhotoIndex =
         (activePhotoIndex - 1 + activeImages.length)
         % activeImages.length;
 
     updateGallery();
-
 }
 
 
-// CLOSE MODAL
+// CLOSE DETAILS
 
-function closeDetails() {
+function closeDetails(){
 
-    document.getElementById("detailsModal")
-        .classList.remove("active");
+    document.getElementById("detailsModal").classList.remove("active");
 
     document.body.style.overflow = "";
-
-    activeLaptop = null;
-
 }
 
 
 // CLICK EVENTS
 
-document.getElementById("productList")
-.addEventListener("click", function(event) {
+document.getElementById("productList").addEventListener("click",event => {
 
     const button = event.target.closest("[data-open]");
 
-    if (!button) return;
+    if(!button) return;
 
     const index = Number(button.dataset.open);
 
-    const laptop = laptops.filter(l => {
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
 
-        const search = document.getElementById("search").value
-            .toLowerCase().trim();
+    const filtered = laptops.filter(l => {
 
         const details = [
             l.laptop_name,
@@ -1027,30 +950,91 @@ document.getElementById("productList")
 
         return details.includes(search);
 
-    })[index];
+    });
 
-    if (laptop) openDetails(laptop);
+    if(filtered[index]){
+        openDetails(filtered[index]);
+    }
 
 });
 
 
+document.getElementById("search")
+.addEventListener("input",filterProducts);
+
 document.getElementById("nextPhoto")
-.addEventListener("click", nextPhoto);
+.addEventListener("click",nextPhoto);
 
 document.getElementById("prevPhoto")
-.addEventListener("click", prevPhoto);
+.addEventListener("click",prevPhoto);
 
 document.getElementById("closeModal")
-.addEventListener("click", closeDetails);
-
+.addEventListener("click",closeDetails);
 
 document.getElementById("thumbnails")
-.addEventListener("click", function(event) {
+.addEventListener("click",event => {
 
     const thumb = event.target.closest("[data-photo]");
 
-    if (!thumb) return;
+    if(!thumb) return;
 
     activePhotoIndex = Number(thumb.dataset.photo);
 
-    
+    updateGallery();
+
+});
+
+document.getElementById("detailsModal")
+.addEventListener("click",event => {
+
+    if(event.target.id === "detailsModal"){
+        closeDetails();
+    }
+
+});
+
+document.addEventListener("keydown",event => {
+
+    if(event.key === "Escape"){
+        closeDetails();
+    }
+
+    if(event.key === "ArrowRight"){
+        nextPhoto();
+    }
+
+    if(event.key === "ArrowLeft"){
+        prevPhoto();
+    }
+
+});
+
+
+// START WEBSITE
+
+try{
+
+    if(!window.supabase){
+        throw new Error("Supabase library did not load.");
+    }
+
+    db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    loadProducts();
+
+}catch(error){
+
+    console.error(error);
+
+    document.getElementById("productList").innerHTML =
+    '<p class="status">Website connection error. Please refresh.</p>';
+
+}
+
+</script>
+
+</body>
+</html>
