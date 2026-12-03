@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Level Laptops - Admin Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.box {
+    background: #222;
+    padding: 30px;
+    border-radius: 12px;
+    width: 85%;
+    max-width: 350px;
+}
+h2 { color: #ff3333; text-align: center; }
+input, button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: none;
+}
+button {
+    background: #ff3333;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+#message { text-align: center; margin-top: 15px; }
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Next Level Laptops</h2>
+<p style="text-align:center">Owner Admin Login</p>
+
+<input type="email" id="email" placeholder="Admin Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">LOGIN</button>
+<p id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://yzqlwcebumpyhzppeakv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_X5VsQOKakYe6jYUNSMqIYQ_gZ1kpbck";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    message.innerText = "Checking login...";
+
+    const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.innerText = error.message;
+        return;
+    }
+
+    const { data: profile, error: profileError } = await db
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .single();
+
+    if (profileError || profile.role !== "owner") {
+        await db.auth.signOut();
+        message.innerText = "Access denied. Owner only!";
+        return;
+    }
+
+    message.innerText = "Login successful!";
+    window.location.href = "dashboard.html";
+}
+</script>
+</body>
+</html>
