@@ -160,13 +160,39 @@ label {
     overflow-wrap: anywhere;
 }
 
-.preview {
-    width: 130px;
-    height: 100px;
+.preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.preview-item {
+    position: relative;
+}
+
+.preview-item img {
+    width: 105px;
+    height: 90px;
     object-fit: cover;
-    display: none;
-    margin: 10px 0;
     border-radius: 8px;
+    border: 2px solid #ff8c00;
+}
+
+.remove-photo {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    padding: 5px 9px;
+}
+
+.hint {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: -8px;
 }
 
 @media(max-width:500px) {
@@ -218,13 +244,18 @@ label {
     <textarea id="description"
     placeholder="Processor, RAM, SSD, Graphics etc."></textarea>
 
-    <label>Upload Laptop Photo From Phone</label>
+    <label>Upload Multiple Laptop Photos 📸</label>
+
     <input id="imageFile" type="file"
-    accept="image/*">
+    accept="image/*" multiple>
 
-    <img id="preview" class="preview">
+    <p class="hint">
+        You can select multiple photos from your phone gallery.
+    </p>
 
-    <label>OR Paste Image URL</label>
+    <div id="previewContainer" class="preview-container"></div>
+
+    <label>OR Paste Main Image URL</label>
     <input id="image" type="url"
     placeholder="https://example.com/laptop.jpg">
 
@@ -272,7 +303,7 @@ const db = window.supabase.createClient(
 const BUCKET = "product-images";
 
 let editingId = null;
-let currentImage = null;
+let currentImages = [];
 
 
 // ADMIN LOGIN CHECK
@@ -313,22 +344,83 @@ async function checkAdmin() {
 // IMAGE PREVIEW
 
 document.getElementById("imageFile")
-.addEventListener("change", function() {
-
-    const file = this.files[0];
-
-    if (!file) return;
-
-    const preview = document.getElementById("preview");
-
-    preview.src = URL.createObjectURL(file);
-
-    preview.style.display = "block";
-
-});
+.addEventListener("change", renderPreviews);
 
 
-// UPLOAD IMAGE TO SUPABASE STORAGE
+function renderPreviews() {
+
+    const container =
+    document.getElementById("previewContainer");
+
+    container.innerHTML = "";
+
+    currentImages.forEach((url, index) => {
+
+        addPreview(url, index);
+
+    });
+
+    const files =
+    document.getElementById("imageFile").files;
+
+    Array.from(files).forEach(file => {
+
+        const url = URL.createObjectURL(file);
+
+        const item = document.createElement("div");
+
+        item.className = "preview-item";
+
+        const img = document.createElement("img");
+
+        img.src = url;
+
+        item.appendChild(img);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+function addPreview(url, index) {
+
+    const container =
+    document.getElementById("previewContainer");
+
+    const item = document.createElement("div");
+
+    item.className = "preview-item";
+
+    const img = document.createElement("img");
+
+    img.src = url;
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+
+    remove.className = "remove-photo";
+
+    remove.textContent = "×";
+
+    remove.onclick = function() {
+
+        currentImages.splice(index, 1);
+
+        renderPreviews();
+
+    };
+
+    item.append(img, remove);
+
+    container.appendChild(item);
+
+}
+
+
+// UPLOAD IMAGE TO SUPABASE
 
 async function uploadImage(file) {
 
@@ -356,6 +448,7 @@ async function uploadImage(file) {
     .getPublicUrl(data.path);
 
     return publicData.publicUrl;
+
 }
 
 
@@ -399,10 +492,17 @@ async function loadProducts() {
 
         item.className = "product";
 
+        const images = Array.isArray(product.image_urls)
+        ? product.image_urls
+        : [];
+
+        const mainImage =
+        product.image || images[0] ||
+        "https://placehold.co/100x80?text=Laptop";
+
         const img = document.createElement("img");
 
-        img.src = product.image ||
-        "https://placehold.co/100x80?text=Laptop";
+        img.src = mainImage;
 
         img.onerror = function() {
             this.src =
@@ -430,7 +530,13 @@ async function loadProducts() {
         description.textContent =
         product.description || "";
 
-        info.append(title, price, description);
+        const photoCount = document.createElement("p");
+
+        photoCount.textContent =
+        "📸 " + (images.length || (product.image ? 1 : 0)) +
+        " Photos";
+
+        info.append(title, price, description, photoCount);
 
         const actions = document.createElement("div");
 
@@ -480,18 +586,42 @@ document.getElementById("productForm")
 
     try {
 
-        const file =
-        document.getElementById("imageFile").files[0];
+        const files =
+        Array.from(document.getElementById("imageFile").files);
 
-        let imageUrl = currentImage;
+        let uploadedImages = [];
 
-        if (file) {
+        if (files.length > 0) {
 
-            message.innerText = "Uploading laptop photo...";
+            message.innerText =
+            "Uploading " + files.length + " photos...";
 
-            imageUrl = await uploadImage(file);
+            for (let i = 0; i < files.length; i++) {
+
+                message.innerText =
+                "Uploading photo " + (i + 1) +
+                " of " + files.length;
+
+                const url = await uploadImage(files[i]);
+
+                uploadedImages.push(url);
+
+            }
 
         }
+
+        // OLD PHOTOS + NEW PHOTOS
+
+        const imageUrls = [
+            ...currentImages,
+            ...uploadedImages
+        ];
+
+        const manualUrl =
+        document.getElementById("image").value.trim();
+
+        const mainImage =
+        imageUrls[0] || manualUrl || null;
 
         const product = {
 
@@ -504,10 +634,9 @@ document.getElementById("productForm")
             description:
             document.getElementById("description").value.trim(),
 
-            image:
-            imageUrl ||
-            document.getElementById("image").value.trim() ||
-            null
+            image: mainImage,
+
+            image_urls: imageUrls
 
         };
 
@@ -537,8 +666,6 @@ document.getElementById("productForm")
         ? "Laptop updated successfully!"
         : "Laptop added successfully!";
 
-        this.reset();
-
         cancelEdit();
 
         await loadProducts();
@@ -562,7 +689,15 @@ function editProduct(product) {
 
     editingId = product.id;
 
-    currentImage = product.image || null;
+    currentImages = Array.isArray(product.image_urls)
+    ? [...product.image_urls]
+    : [];
+
+    // OLD PRODUCTS SUPPORT
+
+    if (currentImages.length === 0 && product.image) {
+        currentImages.push(product.image);
+    }
 
     document.getElementById("name").value =
     product.laptop_name || "";
@@ -573,14 +708,7 @@ function editProduct(product) {
     document.getElementById("description").value =
     product.description || "";
 
-    document.getElementById("image").value =
-    product.image || "";
-
-    document.getElementById("preview").src =
-    product.image || "";
-
-    document.getElementById("preview").style.display =
-    product.image ? "block" : "none";
+    document.getElementById("image").value = "";
 
     document.getElementById("formTitle").innerText =
     "✏️ Edit Laptop";
@@ -590,6 +718,10 @@ function editProduct(product) {
 
     document.getElementById("cancelButton").style.display =
     "block";
+
+    document.getElementById("imageFile").value = "";
+
+    renderPreviews();
 
     window.scrollTo({
         top: 0,
@@ -605,9 +737,11 @@ function cancelEdit() {
 
     editingId = null;
 
-    currentImage = null;
+    currentImages = [];
 
     document.getElementById("productForm").reset();
+
+    document.getElementById("previewContainer").innerHTML = "";
 
     document.getElementById("formTitle").innerText =
     "➕ Add New Laptop";
@@ -616,9 +750,6 @@ function cancelEdit() {
     "ADD LAPTOP";
 
     document.getElementById("cancelButton").style.display =
-    "none";
-
-    document.getElementById("preview").style.display =
     "none";
 
 }
