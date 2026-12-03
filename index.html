@@ -3,38 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Next Level Laptops | Malegaon</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0c0c0c;color:white}
-header{background:#151515;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #333}
+
+body{
+font-family:Arial,sans-serif;
+background:#0c0c0c;
+color:white;
+}
+
+header{
+background:#151515;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+border-bottom:1px solid #333;
+}
+
 .logo{font-size:23px;font-weight:bold}
 .logo span{color:#ed2027}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{padding:75px 7%;background:linear-gradient(120deg,#191919,#080808);text-align:center}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+font-size:14px;
+}
+
+.hero{
+padding:75px 7%;
+background:linear-gradient(120deg,#191919,#080808);
+text-align:center;
+}
+
 .hero h1{font-size:42px;margin-bottom:15px}
 .hero h1 span{color:#ed2027}
 .hero p{color:#bbb;line-height:1.7}
-.btn{display:inline-block;background:#ed2027;color:white;padding:13px 25px;border-radius:5px;text-decoration:none;margin-top:25px;font-weight:bold}
+
+.btn{
+display:inline-block;
+background:#ed2027;
+color:white;
+padding:13px 25px;
+border-radius:5px;
+text-decoration:none;
+margin-top:25px;
+font-weight:bold;
+}
+
 .section{padding:45px 7%}
 .section h2{font-size:27px;margin-bottom:25px}
 .section h2 span{color:#ed2027}
-.search{width:100%;padding:15px;border:1px solid #444;background:#181818;color:white;border-radius:5px;margin-bottom:20px;font-size:16px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{padding:10px 17px;background:#222;color:white;border:1px solid #444;border-radius:5px;cursor:pointer}
-.filters button:hover{background:#ed2027}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#191919;border:1px solid #333;border-radius:9px;overflow:hidden}
-.card img{width:100%;height:175px;object-fit:cover;background:#292929}
+
+.search{
+width:100%;
+padding:15px;
+border:1px solid #444;
+background:#181818;
+color:white;
+border-radius:5px;
+margin-bottom:25px;
+font-size:16px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:#191919;
+border:1px solid #333;
+border-radius:9px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:contain;
+background:#292929;
+}
+
 .card-content{padding:17px}
 .card h3{margin-bottom:10px}
-.specs{color:#aaa;font-size:13px;line-height:1.8}
-.price{color:#ed2027;font-size:22px;font-weight:bold;margin:15px 0}
-.card a{display:block;text-align:center;background:#ed2027;color:white;padding:11px;text-decoration:none;border-radius:4px}
-.badge{color:#4ade80;font-size:12px;margin-bottom:10px}
-footer{background:#171717;padding:35px 7%;text-align:center;color:#aaa;line-height:2}
+
+.specs{
+color:#aaa;
+font-size:13px;
+line-height:1.8;
+}
+
+.price{
+color:#ed2027;
+font-size:23px;
+font-weight:bold;
+margin:15px 0;
+}
+
+.description{
+color:#bbb;
+font-size:13px;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+.badge{
+color:#4ade80;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.card a{
+display:block;
+text-align:center;
+background:#ed2027;
+color:white;
+padding:12px;
+text-decoration:none;
+border-radius:4px;
+}
+
+.status{
+color:#aaa;
+text-align:center;
+padding:25px;
+}
+
+footer{
+background:#171717;
+padding:35px 7%;
+text-align:center;
+color:#aaa;
+line-height:2;
+}
+
 footer strong{color:white}
+
 @media(max-width:600px){
 .hero h1{font-size:31px}
 header{justify-content:center;text-align:center}
@@ -46,101 +160,269 @@ nav{width:100%}
 <body>
 
 <header>
-<div class="logo">NEXT LEVEL <span>LAPTOPS</span></div>
+
+<div class="logo">
+NEXT LEVEL <span>LAPTOPS</span>
+</div>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#products">Laptops</a>
 <a href="#contact">Contact</a>
 </nav>
+
 </header>
 
 <section class="hero" id="home">
+
 <h1>Upgrade Your <span>Digital Life</span></h1>
-<p>Premium Refurbished & Pre-Owned Laptops<br>
-Quality Laptops at Affordable Prices</p>
+
+<p>
+Premium Refurbished & Pre-Owned Laptops<br>
+Quality Laptops at Affordable Prices
+</p>
+
 <a class="btn" href="#products">Explore Laptops</a>
+
 </section>
 
 <section class="section" id="products">
+
 <h2>Available <span>Laptops</span></h2>
 
-<input class="search" id="search" placeholder="Search laptop, processor, RAM..." oninput="filterProducts()">
-
-<div class="filters">
-<button onclick="showCategory('All')">All</button>
-<button onclick="showCategory('Gaming')">Gaming</button>
-<button onclick="showCategory('Business')">Business</button>
-<button onclick="showCategory('Workstation')">Workstation</button>
-</div>
+<input
+class="search"
+id="search"
+placeholder="Search laptop, brand, processor, RAM..."
+oninput="filterProducts()"
+>
 
 <div class="products" id="productList">
+
+<p class="status">Loading laptops...</p>
+
 </div>
+
 </section>
 
 <section class="section" id="contact">
+
 <h2>Contact <span>Us</span></h2>
+
 <p>📍 Bale Seth Compound, Aayesha Nagar, Qabrastan ke pass, Malegaon 423203</p>
+
 <br>
+
 <p>📞 Osaid: 9420968582</p>
 <p>📞 Aameen: 7219742898</p>
-<a class="btn" href="https://wa.me/9834658605">Chat on WhatsApp</a>
+
+<a class="btn" href="https://wa.me/9834658605">
+Chat on WhatsApp
+</a>
+
 </section>
 
 <footer>
+
 <strong>NEXT LEVEL LAPTOPS</strong><br>
 Your Trusted Laptop Store<br>
 Malegaon, Maharashtra<br>
 © 2026 Next Level Laptops. All Rights Reserved.
+
 </footer>
 
 <script>
-const laptops = [
-{
-name: "Acer Aspire",
-specs: "Intel Core i5 8th Gen | 8GB RAM | 512GB HDD | 2GB NVIDIA Graphics",
-price: 16500,
-category: "Business",
-image: "https://www.price.com.hk/space/product/338000/338872_txyxc6_0.jpg"
-},
-{
-name: "Dell Laptop",
-specs: "Intel Core i3 10th Gen | 8GB RAM | 256GB NVMe SSD + 1TB HDD | 15.6 IPS FHD Display | Intel UHD Graphics",
-price: 15000,
-category: "Business",
-image: "https://rukmini1.flixcart.com/image/1500/1500/kirr24w0/computer/f/q/k/dell-na-laptop-original-imafyhm5burt5ufe.jpeg?q=70"
-}
-];
-let category = "All";
 
-function showCategory(value){
-category=value;
+// SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://yzqlwcebumpyhzppeakv.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_X5VsQOKakYe6jYUNSMqIYQ_gZ1kpbck";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let laptops = [];
+
+
+// LOAD PRODUCTS FROM SUPABASE
+
+async function loadProducts(){
+
+const list = document.getElementById("productList");
+
+list.innerHTML = '<p class="status">Loading laptops...</p>';
+
+try{
+
+const {data,error} = await db
+.from("products")
+.select("*");
+
+if(error) throw error;
+
+laptops = data || [];
+
 filterProducts();
+
+}catch(error){
+
+console.error(error);
+
+list.innerHTML =
+'<p class="status">Unable to load laptops. Please try again later.</p>';
+
 }
+
+}
+
+
+// SEARCH PRODUCTS
 
 function filterProducts(){
-const search=document.getElementById("search").value.toLowerCase();
 
-const filtered=laptops.filter(l=>{
-return (category==="All" || l.category===category) &&
-(l.name+" "+l.specs).toLowerCase().includes(search);
+const search = document
+.getElementById("search")
+.value
+.toLowerCase();
+
+const filtered = laptops.filter(l=>{
+
+const details = [
+
+l.laptop_name,
+l.name,
+l.Brand,
+l.Processor,
+l.Ram,
+l.Storage,
+l.Graphics,
+l.description
+
+].join(" ").toLowerCase();
+
+return details.includes(search);
+
 });
 
-document.getElementById("productList").innerHTML=
-filtered.length ? filtered.map(l=>`
-<div class="card">
-<img src="${l.image}" alt="Laptop">
-<div class="card-content">
-<div class="badge">● Available</div>
-<h3>${l.name}</h3>
-<div class="specs">${l.specs}</div>
-<div class="price">₹${l.price}</div>
-<a href="https://wa.me/9834658605?text=${encodeURIComponent('I am interested in '+l.name)}">Enquire on WhatsApp</a>
-</div>
-</div>
-`).join("") : "<p>No laptops available right now. Contact us on WhatsApp.</p>";
+displayProducts(filtered);
+
 }
 
-filterProducts();
+
+// DISPLAY PRODUCTS
+
+function displayProducts(items){
+
+const list = document.getElementById("productList");
+
+if(items.length === 0){
+
+list.innerHTML =
+'<p class="status">No laptops available right now.</p>';
+
+return;
+
+}
+
+list.innerHTML = items.map(l=>{
+
+const laptopName = l.laptop_name || l.name || "Laptop";
+
+const image = l.image || l.image_url || "";
+
+const price = Number(l.price);
+
+const formattedPrice = Number.isFinite(price)
+? "₹" + price.toLocaleString("en-IN")
+: "Contact for Price";
+
+const specs = [
+
+l.Brand ? "Brand: "+l.Brand : "",
+l.Processor ? "Processor: "+l.Processor : "",
+l.Ram ? "RAM: "+l.Ram : "",
+l.Storage ? "Storage: "+l.Storage : "",
+l.Graphics ? "Graphics: "+l.Graphics : ""
+
+].filter(Boolean).join("<br>");
+
+const description = l.description || "";
+
+const safeName = encodeURIComponent(laptopName);
+
+return `
+
+<div class="card">
+
+<img
+src="${escapeHTML(image)}"
+alt="${escapeHTML(laptopName)}"
+onerror="this.style.display='none'"
+>
+
+<div class="card-content">
+
+<div class="badge">● Available</div>
+
+<h3>${escapeHTML(laptopName)}</h3>
+
+<div class="specs">
+${specs}
+</div>
+
+${description ? `
+<div class="description">
+${escapeHTML(description)}
+</div>
+` : ""}
+
+<div class="price">
+${formattedPrice}
+</div>
+
+<a
+href="https://wa.me/9834658605?text=${encodeURIComponent('Hello, I am interested in '+laptopName)}"
+target="_blank"
+>
+Enquire on WhatsApp
+</a>
+
+</div>
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+// SAFE TEXT DISPLAY
+
+function escapeHTML(value){
+
+return String(value ?? "").replace(/[&<>"']/g,function(char){
+
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+
+});
+
+}
+
+
+// START WEBSITE
+
+loadProducts();
+
 </script>
 
 </body>
