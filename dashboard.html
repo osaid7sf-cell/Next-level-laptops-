@@ -1,7 +1,14 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Next Level Laptops - Admin Dashboard</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Next Level Laptops - Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
 * {
     box-sizing: border-box;
     font-family: Arial, sans-serif;
@@ -12,6 +19,11 @@ body {
     background: #111;
     color: white;
     padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
 }
 
 header {
@@ -29,7 +41,7 @@ h1 span {
 
 button {
     border: none;
-    padding: 11px 16px;
+    padding: 12px 16px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
@@ -40,42 +52,32 @@ button {
     color: black;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
+.section, .card {
+    background: #202020;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    border: 1px solid #333;
 }
 
 .stats {
     display: flex;
     gap: 15px;
-    margin-bottom: 25px;
     flex-wrap: wrap;
 }
 
-.card {
-    background: #202020;
-    padding: 22px;
-    border-radius: 10px;
+.stats .card {
     flex: 1;
     min-width: 150px;
-    border: 1px solid #333;
 }
 
-.card h2 {
+.stats h2 {
     color: #ff8c00;
-    margin: 10px 0 0;
-}
-
-.section {
-    background: #202020;
-    padding: 22px;
-    border-radius: 10px;
-    margin-bottom: 25px;
 }
 
 input, textarea {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     margin: 8px 0 15px;
     background: #303030;
     border: 1px solid #444;
@@ -84,8 +86,7 @@ input, textarea {
 }
 
 textarea {
-    min-height: 85px;
-    resize: vertical;
+    min-height: 90px;
 }
 
 label {
@@ -99,13 +100,19 @@ label {
     font-size: 16px;
 }
 
+.cancel {
+    background: #555;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
 .product {
     background: #292929;
     padding: 15px;
     margin-top: 12px;
     border-radius: 8px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
@@ -123,13 +130,8 @@ label {
     min-width: 130px;
 }
 
-.product-info h3 {
-    margin: 5px 0;
-}
-
 .product-info p {
     color: #aaa;
-    margin: 5px 0;
 }
 
 .price {
@@ -153,51 +155,86 @@ label {
 }
 
 #message {
-    margin: 15px 0;
+    margin-top: 15px;
     color: #ff8c00;
     overflow-wrap: anywhere;
 }
 
-@media(max-width: 500px) {
+.preview {
+    width: 130px;
+    height: 100px;
+    object-fit: cover;
+    display: none;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+@media(max-width:500px) {
     body {
         padding: 12px;
     }
 }
-</style></head><body><div class="container"><header>
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
     <h1>NEXT LEVEL <span>LAPTOPS</span></h1>
     <button class="logout" onclick="logout()">LOGOUT</button>
-</header><div class="stats"><div class="card">
-    <p>Total Products</p>
-    <h2 id="totalProducts">0</h2>
+</header>
+
+<div class="stats">
+
+    <div class="card">
+        <p>Total Products</p>
+        <h2 id="totalProducts">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Dashboard Status</p>
+        <h2>ACTIVE</h2>
+    </div>
+
 </div>
 
-<div class="card">
-    <p>Dashboard Status</p>
-    <h2>ACTIVE</h2>
-</div>
+<div class="section">
 
-</div><div class="section"><h2 id="formTitle">➕ Add New Laptop</h2>
+<h2 id="formTitle">➕ Add New Laptop</h2>
 
 <form id="productForm">
 
     <label>Laptop Name</label>
-    <input id="name" type="text" placeholder="Dell Core i7 10th Gen" required>
+    <input id="name" type="text"
+    placeholder="Dell Core i7 10th Gen" required>
 
     <label>Price (₹)</label>
-    <input id="price" type="number" placeholder="25000" min="0" required>
+    <input id="price" type="number"
+    placeholder="25000" min="0" required>
 
     <label>Description</label>
-    <textarea id="description" placeholder="RAM, SSD, Processor, Graphics etc."></textarea>
+    <textarea id="description"
+    placeholder="Processor, RAM, SSD, Graphics etc."></textarea>
 
-    <label>Image URL</label>
-    <input id="image" type="url" placeholder="https://example.com/laptop.jpg">
+    <label>Upload Laptop Photo From Phone</label>
+    <input id="imageFile" type="file"
+    accept="image/*">
+
+    <img id="preview" class="preview">
+
+    <label>OR Paste Image URL</label>
+    <input id="image" type="url"
+    placeholder="https://example.com/laptop.jpg">
 
     <button class="add-btn" id="saveButton" type="submit">
         ADD LAPTOP
     </button>
 
-    <button type="button" id="cancelButton"
-    onclick="cancelEdit()" style="display:none;margin-top:10px;">
+    <button class="cancel" type="button"
+    id="cancelButton" onclick="cancelEdit()"
+    style="display:none">
         CANCEL EDIT
     </button>
 
@@ -205,52 +242,122 @@ label {
 
 <p id="message"></p>
 
-</div><div class="section"><h2>📦 Available Laptop Stock</h2>
+</div>
+
+<div class="section">
+
+<h2>📦 Available Laptop Stock</h2>
 
 <div id="productList">Loading products...</div>
 
-</div></div><script>
+</div>
+
+</div>
+
+<script>
 
 // SUPABASE CONNECTION
 
-const SUPABASE_URL = "https://yzqlwcebumpyhzppeakv.supabase.co";
+const SUPABASE_URL =
+"https://yzqlwcebumpyhzppeakv.supabase.co";
 
-const SUPABASE_ANON_KEY = "sb_publishable_X5VsQOKakYe6jYUNSMqIYQ_gZ1kpbck";
+const SUPABASE_ANON_KEY =
+"sb_publishable_X5VsQOKakYe6jYUNSMqIYQ_gZ1kpbck";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
 );
 
-let editingId = null;
+const BUCKET = "product-images";
 
-// CHECK ADMIN LOGIN
+let editingId = null;
+let currentImage = null;
+
+
+// ADMIN LOGIN CHECK
 
 async function checkAdmin() {
 
-    const { data: { user }, error } = await db.auth.getUser();
+    const { data: { user }, error } =
+    await db.auth.getUser();
 
     if (error || !user) {
         window.location.href = "admin.html";
         return false;
     }
 
-    const { data: profile, error: profileError } = await db
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle();
+    const { data: profile, error: profileError } =
+    await db.from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
 
-    if (profileError || !profile ||
-        String(profile.role).trim().toLowerCase() !== "owner") {
+    if (
+        profileError ||
+        !profile ||
+        String(profile.role).trim().toLowerCase() !== "owner"
+    ) {
 
         await db.auth.signOut();
+
         window.location.href = "admin.html";
+
         return false;
     }
 
     return true;
 }
+
+
+// IMAGE PREVIEW
+
+document.getElementById("imageFile")
+.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const preview = document.getElementById("preview");
+
+    preview.src = URL.createObjectURL(file);
+
+    preview.style.display = "block";
+
+});
+
+
+// UPLOAD IMAGE TO SUPABASE STORAGE
+
+async function uploadImage(file) {
+
+    const extension =
+    file.name.split(".").pop().toLowerCase();
+
+    const fileName =
+    Date.now() + "-" +
+    Math.random().toString(36).substring(2) +
+    "." + extension;
+
+    const { data, error } = await db.storage
+    .from(BUCKET)
+    .upload(fileName, file, {
+        cacheControl: "3600",
+        upsert: false
+    });
+
+    if (error) {
+        throw error;
+    }
+
+    const { data: publicData } = db.storage
+    .from(BUCKET)
+    .getPublicUrl(data.path);
+
+    return publicData.publicUrl;
+}
+
 
 // LOAD PRODUCTS
 
@@ -261,19 +368,26 @@ async function loadProducts() {
     list.innerText = "Loading products...";
 
     const { data, error } = await db
-        .from("products")
-        .select("*")
-        .order("created_at", { ascending: false });
+    .from("products")
+    .select("*")
+    .order("created_at", { ascending: false });
 
     if (error) {
-        list.innerText = "Error loading products: " + error.message;
+
+        list.innerText =
+        "Error loading products: " + error.message;
+
         return;
     }
 
-    document.getElementById("totalProducts").innerText = data.length;
+    document.getElementById("totalProducts")
+    .innerText = data.length;
 
     if (data.length === 0) {
-        list.innerText = "No laptops available. Add your first laptop!";
+
+        list.innerText =
+        "No laptops available. Add your first laptop!";
+
         return;
     }
 
@@ -282,41 +396,60 @@ async function loadProducts() {
     data.forEach(product => {
 
         const item = document.createElement("div");
+
         item.className = "product";
 
         const img = document.createElement("img");
-        img.src = product.image || "https://placehold.co/100x80?text=Laptop";
-        img.alt = product.name || "Laptop";
+
+        img.src = product.image ||
+        "https://placehold.co/100x80?text=Laptop";
+
         img.onerror = function() {
-            this.src = "https://placehold.co/100x80?text=Laptop";
+            this.src =
+            "https://placehold.co/100x80?text=Laptop";
         };
 
         const info = document.createElement("div");
+
         info.className = "product-info";
 
         const title = document.createElement("h3");
-        title.textContent = product.name || "Unnamed Laptop";
+
+        title.textContent =
+        product.laptop_name || "Unnamed Laptop";
 
         const price = document.createElement("p");
+
         price.className = "price";
-        price.textContent = "₹" + Number(product.price).toLocaleString("en-IN");
+
+        price.textContent =
+        "₹" + Number(product.price).toLocaleString("en-IN");
 
         const description = document.createElement("p");
-        description.textContent = product.description || "";
+
+        description.textContent =
+        product.description || "";
 
         info.append(title, price, description);
 
         const actions = document.createElement("div");
+
         actions.className = "actions";
 
         const editBtn = document.createElement("button");
+
         editBtn.className = "edit";
+
         editBtn.textContent = "EDIT";
+
         editBtn.onclick = () => editProduct(product);
 
         const deleteBtn = document.createElement("button");
+
         deleteBtn.className = "delete";
+
         deleteBtn.textContent = "DELETE";
+
         deleteBtn.onclick = () => deleteProduct(product.id);
 
         actions.append(editBtn, deleteBtn);
@@ -326,73 +459,102 @@ async function loadProducts() {
         list.appendChild(item);
 
     });
+
 }
+
 
 // ADD OR UPDATE PRODUCT
 
-document.getElementById("productForm").addEventListener(
-    "submit",
-    async function(event) {
+document.getElementById("productForm")
+.addEventListener("submit", async function(event) {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        const message = document.getElementById("message");
-        const button = document.getElementById("saveButton");
+    const message = document.getElementById("message");
 
-        button.disabled = true;
-        message.innerText = "Saving product...";
+    const button = document.getElementById("saveButton");
 
-        const product = {
-            name: document.getElementById("name").value.trim(),
-            price: Number(document.getElementById("price").value),
-            description: document.getElementById("description").value.trim(),
-            image: document.getElementById("image").value.trim() || null
-        };
+    button.disabled = true;
 
-        try {
+    message.innerText = "Saving product...";
 
-            let result;
+    try {
 
-            if (editingId !== null) {
+        const file =
+        document.getElementById("imageFile").files[0];
 
-                result = await db
-                    .from("products")
-                    .update(product)
-                    .eq("id", editingId);
+        let imageUrl = currentImage;
 
-            } else {
+        if (file) {
 
-                result = await db
-                    .from("products")
-                    .insert([product]);
+            message.innerText = "Uploading laptop photo...";
 
-            }
-
-            if (result.error) {
-                message.innerText = "Error: " + result.error.message;
-                return;
-            }
-
-            message.innerText = editingId !== null
-                ? "Laptop updated successfully!"
-                : "Laptop added successfully!";
-
-            this.reset();
-            cancelEdit();
-            await loadProducts();
-
-        } catch(error) {
-
-            message.innerText = "Error: " + error.message;
-
-        } finally {
-
-            button.disabled = false;
+            imageUrl = await uploadImage(file);
 
         }
 
+        const product = {
+
+            laptop_name:
+            document.getElementById("name").value.trim(),
+
+            price:
+            Number(document.getElementById("price").value),
+
+            description:
+            document.getElementById("description").value.trim(),
+
+            image:
+            imageUrl ||
+            document.getElementById("image").value.trim() ||
+            null
+
+        };
+
+        let result;
+
+        if (editingId !== null) {
+
+            result = await db
+            .from("products")
+            .update(product)
+            .eq("id", editingId);
+
+        } else {
+
+            result = await db
+            .from("products")
+            .insert([product]);
+
+        }
+
+        if (result.error) {
+            throw result.error;
+        }
+
+        message.innerText =
+        editingId !== null
+        ? "Laptop updated successfully!"
+        : "Laptop added successfully!";
+
+        this.reset();
+
+        cancelEdit();
+
+        await loadProducts();
+
+    } catch(error) {
+
+        message.innerText = "Error: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+
     }
-);
+
+});
+
 
 // EDIT PRODUCT
 
@@ -400,18 +562,42 @@ function editProduct(product) {
 
     editingId = product.id;
 
-    document.getElementById("name").value = product.name || "";
-    document.getElementById("price").value = product.price || "";
-    document.getElementById("description").value = product.description || "";
-    document.getElementById("image").value = product.image || "";
+    currentImage = product.image || null;
 
-    document.getElementById("formTitle").innerText = "✏️ Edit Laptop";
-    document.getElementById("saveButton").innerText = "UPDATE LAPTOP";
-    document.getElementById("cancelButton").style.display = "block";
+    document.getElementById("name").value =
+    product.laptop_name || "";
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("price").value =
+    product.price || "";
+
+    document.getElementById("description").value =
+    product.description || "";
+
+    document.getElementById("image").value =
+    product.image || "";
+
+    document.getElementById("preview").src =
+    product.image || "";
+
+    document.getElementById("preview").style.display =
+    product.image ? "block" : "none";
+
+    document.getElementById("formTitle").innerText =
+    "✏️ Edit Laptop";
+
+    document.getElementById("saveButton").innerText =
+    "UPDATE LAPTOP";
+
+    document.getElementById("cancelButton").style.display =
+    "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 }
+
 
 // CANCEL EDIT
 
@@ -419,12 +605,24 @@ function cancelEdit() {
 
     editingId = null;
 
+    currentImage = null;
+
     document.getElementById("productForm").reset();
-    document.getElementById("formTitle").innerText = "➕ Add New Laptop";
-    document.getElementById("saveButton").innerText = "ADD LAPTOP";
-    document.getElementById("cancelButton").style.display = "none";
+
+    document.getElementById("formTitle").innerText =
+    "➕ Add New Laptop";
+
+    document.getElementById("saveButton").innerText =
+    "ADD LAPTOP";
+
+    document.getElementById("cancelButton").style.display =
+    "none";
+
+    document.getElementById("preview").style.display =
+    "none";
 
 }
+
 
 // DELETE PRODUCT
 
@@ -435,12 +633,14 @@ async function deleteProduct(id) {
     }
 
     const { error } = await db
-        .from("products")
-        .delete()
-        .eq("id", id);
+    .from("products")
+    .delete()
+    .eq("id", id);
 
     if (error) {
+
         alert("Delete Error: " + error.message);
+
         return;
     }
 
@@ -449,6 +649,7 @@ async function deleteProduct(id) {
     await loadProducts();
 
 }
+
 
 // LOGOUT
 
@@ -459,6 +660,7 @@ async function logout() {
     window.location.href = "admin.html";
 
 }
+
 
 // START DASHBOARD
 
@@ -472,5 +674,7 @@ async function logout() {
 
 })();
 
-</script></body>
+</script>
+
+</body>
 </html>
